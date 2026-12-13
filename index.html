@@ -400,8 +400,11 @@
         function setPromo(type) {
             state.mode = type;
             document.getElementById('customPct').value = '';
-            if (state.qty === 1) {
-                state.qty = (type === '3x2') ? 3 : 2;
+            if (type === '3x2' && state.qty < 3) {
+                state.qty = 3;
+                document.getElementById('qtyVal').textContent = state.qty;
+            } else if (type !== '3x2' && state.qty < 2) {
+                state.qty = 2;
                 document.getElementById('qtyVal').textContent = state.qty;
             }
             syncButtons();
