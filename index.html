@@ -381,6 +381,13 @@
         }
 
         function onCustomPct(val) {
+            if (val === '') {
+                state.mode = 'direct';
+                state.pct = 0;
+                syncButtons();
+                calc();
+                return;
+            }
             let n = parseFloat(val);
             if (isNaN(n)) n = 0;
             n = Math.max(0, Math.min(100, n));
@@ -392,6 +399,7 @@
 
         function setPromo(type) {
             state.mode = type;
+            document.getElementById('customPct').value = '';
             if (state.qty === 1) {
                 state.qty = (type === '3x2') ? 3 : 2;
                 document.getElementById('qtyVal').textContent = state.qty;
